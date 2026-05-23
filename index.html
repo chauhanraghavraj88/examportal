@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Bhagwant Global University Exam Portal
+    </title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet"
+        href="style.css">
+
+    <!-- jsPDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+
+        <button onclick="toggleTheme()">
+            🌙 / ☀️
+        </button>
+
+    </div>
+
+    <div class="container">
+
+        <!-- Registration Page -->
+        <div class="card"
+            id="registerPage">
+
+            <div class="logo-section">
+
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png"
+                    class="logo">
+
+            </div>
+
+            <h1>
+                Bhagwant Global University
+            </h1>
+
+            <h2>
+                Student Registration
+            </h2>
+
+            <input type="text"
+                id="regName"
+                placeholder="Enter Student Name">
+
+            <input type="text"
+                id="regRoll"
+                placeholder="Enter Roll Number">
+
+            <input type="email"
+                id="regEmail"
+                placeholder="Enter University Email">
+
+            <input type="password"
+                id="regPassword"
+                placeholder="Enter Password">
+
+            <button onclick="register()">
+                Register
+            </button>
+
+            <p>
+
+                Already have an account?
+
+                <span class="link"
+                    onclick="showLogin()">
+
+                    Login
+
+                </span>
+
+            </p>
+
+        </div>
+
+        <!-- Login Page -->
+        <div class="card hidden"
+            id="loginPage">
+
+            <div class="logo-section">
+
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png"
+                    class="logo">
+
+            </div>
+
+            <h1>
+                Bhagwant Global University
+            </h1>
+
+            <h2>
+                Student Login
+            </h2>
+
+            <input type="email"
+                id="loginEmail"
+                placeholder="Enter Email">
+
+            <input type="password"
+                id="loginPassword"
+                placeholder="Enter Password">
+
+            <button onclick="login()">
+                Login
+            </button>
+
+            <p>
+
+                Don't have account?
+
+                <span class="link"
+                    onclick="showRegister()">
+
+                    Register
+
+                </span>
+
+            </p>
+
+        </div>
+
+        <!-- Exam Page -->
+        <div class="card hidden"
+            id="examPage">
+
+            <div class="top-bar">
+
+                <h2 id="welcome"></h2>
+
+                <div class="timer">
+
+                    ⏳ <span id="time">05:00</span>
+
+                </div>
+
+            </div>
+
+            <div id="questionContainer"></div>
+
+            <div class="nav-buttons">
+
+                <button onclick="prevQuestion()">
+                    Previous
+                </button>
+
+                <button onclick="nextQuestion()">
+                    Next
+                </button>
+
+                <button class="submit-btn"
+                    onclick="submitExam()">
+
+                    Submit
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Result Page -->
+        <div class="card hidden"
+            id="resultPage">
+
+            <h1>
+                Exam Completed 🎉
+            </h1>
+
+            <h2 id="resultUser"></h2>
+
+            <p id="resultScore"></p>
+
+            <button onclick="downloadPDF()">
+                Download Result PDF
+            </button>
+
+            <button onclick="restart()">
+                Restart
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
